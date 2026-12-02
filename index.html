@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almara | Con alma y esencia</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (Editorial/Logo) & Montserrat (Limpia/Moderna) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para iconos limpios -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        almara: {
+                            sage: '#5E6B61',      /* Verde salvia exacto del logo */
+                            sageDark: '#4D5850',  /* Hover del verde salvia */
+                            sageLight: '#738176', /* Acento suave */
+                            cream: '#F5F4F0',     /* Fondo principal crema suave */
+                            ivory: '#E6E4DD',     /* Color exacto de las letras ALMARA */
+                            sand: '#EAE8E1',      /* Fondo secundario para iconos */
+                            border: '#D7D5CC',    /* Bordes delicados */
+                            charcoal: '#2E3430',  /* Texto principal oscuro */
+                            muted: '#68706A'      /* Subtítulos */
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F5F4F0;
+            background-image: radial-gradient(circle at top, #FFFFFF 0%, #F5F4F0 55%, #E6E4DD 100%);
+            color: #2E3430;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .btn-editorial {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .btn-editorial:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -6px rgba(94, 107, 97, 0.25);
+        }
+
+        .btn-editorial:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between py-8 px-5 font-sans">
+
+    <!-- Contenedor Principal más estilizado -->
+    <main class="w-full max-w-sm mx-auto flex flex-col items-center text-center my-auto">
+        
+        <!-- Contenedor Circular del Logo ampliado sin bordes blancos -->
+        <div class="relative mb-4">
+            <div class="w-32 h-32 rounded-full bg-almara-sage shadow-md border-2 border-almara-sage overflow-hidden flex items-center justify-center">
+                <img src="logoalmara.jpg" 
+                     alt="Almara Ecuador" 
+                     class="w-full h-full object-cover scale-110"
+                     onerror="this.style.display='none'; document.getElementById('fallback-logo').style.display='flex';">
+                
+                <!-- Respaldo tipográfico exacto al logo si no carga el archivo -->
+                <div id="fallback-logo" class="hidden w-full h-full bg-almara-sage items-center justify-center">
+                    <span class="font-serif text-almara-ivory text-lg tracking-[0.22em] font-normal">ALMARA</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bio -->
+        <p class="font-serif italic text-lg text-almara-sage tracking-wide mb-1">
+            Con alma y esencia
+        </p>
+        <p class="text-[10px] uppercase tracking-[0.16em] text-almara-muted font-normal mb-6">
+            Vestidos &bull; Accesorios &bull; Cumbayá
+        </p>
+
+        <!-- Lista de Botones Compactos -->
+        <div class="w-full space-y-2.5">
+
+            <!-- 1. Botón Principal: Guardar Contacto (vCard) -->
+            <button onclick="descargarVCard()" 
+                    class="btn-editorial w-full bg-almara-sage hover:bg-almara-sageDark text-almara-ivory rounded-xl py-2.5 px-4 flex items-center justify-between border border-almara-sage shadow-sm cursor-pointer group">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-almara-ivory/15 flex items-center justify-center text-almara-ivory shrink-0">
+                        <i class="fa-regular fa-address-card text-sm"></i>
+                    </div>
+                    <div class="text-left">
+                        <span class="block text-[11px] font-medium tracking-[0.12em] uppercase text-white leading-tight">Guardar contacto</span>
+                        <span class="block text-[10px] text-almara-ivory/85 font-light leading-tight mt-0.5">Agrega Almara a tu app de contactos</span>
+                    </div>
+                </div>
+                <i class="fa-solid fa-download text-[11px] text-almara-ivory/80 group-hover:text-white transition-colors"></i>
+            </button>
+
+            <!-- 2. Botón WhatsApp -->
+            <a href="https://wa.me/593992634710?text=Hola%20Almara%2C%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20prendas." 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="btn-editorial w-full bg-white/95 hover:bg-white text-almara-charcoal rounded-xl py-2.5 px-4 flex items-center justify-between border border-almara-border group">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-almara-sand flex items-center justify-center text-almara-sage group-hover:bg-almara-sage group-hover:text-almara-ivory transition-colors shrink-0">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                    </div>
+                    <div class="text-left">
+                        <span class="block text-[11px] font-medium tracking-[0.12em] uppercase leading-tight">WhatsApp</span>
+                        <span class="block text-[10px] text-almara-muted font-light leading-tight mt-0.5">Asesoría personalizada y compras</span>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-almara-muted/60 group-hover:text-almara-sage transition-colors"></i>
+            </a>
+
+            <!-- 3. Botón Instagram -->
+            <a href="https://www.instagram.com/almara_ecu/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="btn-editorial w-full bg-white/95 hover:bg-white text-almara-charcoal rounded-xl py-2.5 px-4 flex items-center justify-between border border-almara-border group">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-almara-sand flex items-center justify-center text-almara-sage group-hover:bg-almara-sage group-hover:text-almara-ivory transition-colors shrink-0">
+                        <i class="fa-brands fa-instagram text-base"></i>
+                    </div>
+                    <div class="text-left">
+                        <span class="block text-[11px] font-medium tracking-[0.12em] uppercase leading-tight">Instagram</span>
+                        <span class="block text-[10px] text-almara-muted font-light leading-tight mt-0.5">@almara_ecu &bull; Nuevas colecciones</span>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-almara-muted/60 group-hover:text-almara-sage transition-colors"></i>
+            </a>
+
+            <!-- 4. Botón Facebook -->
+            <a href="https://www.facebook.com/people/Almara/61579724980607/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="btn-editorial w-full bg-white/95 hover:bg-white text-almara-charcoal rounded-xl py-2.5 px-4 flex items-center justify-between border border-almara-border group">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-almara-sand flex items-center justify-center text-almara-sage group-hover:bg-almara-sage group-hover:text-almara-ivory transition-colors shrink-0">
+                        <i class="fa-brands fa-facebook-f text-sm"></i>
+                    </div>
+                    <div class="text-left">
+                        <span class="block text-[11px] font-medium tracking-[0.12em] uppercase leading-tight">Facebook</span>
+                        <span class="block text-[10px] text-almara-muted font-light leading-tight mt-0.5">Almara Ecuador</span>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-almara-muted/60 group-hover:text-almara-sage transition-colors"></i>
+            </a>
+
+            <!-- 5. Botón Ubicación -->
+            <a href="https://maps.app.goo.gl/EdbJAjEC99KcLjH99?g_st=iwb&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAac02Enh67EPqDfy7bIHt-s-Wb_XIBsVXxaUjRcsB3LY5rFN_xA7tsocinUNcQ_aem_Fz6lflpTve6WNWHT6fXUFA" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="btn-editorial w-full bg-white/95 hover:bg-white text-almara-charcoal rounded-xl py-2.5 px-4 flex items-center justify-between border border-almara-border group">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-almara-sand flex items-center justify-center text-almara-sage group-hover:bg-almara-sage group-hover:text-almara-ivory transition-colors shrink-0">
+                        <i class="fa-solid fa-location-dot text-sm"></i>
+                    </div>
+                    <div class="text-left">
+                        <span class="block text-[11px] font-medium tracking-[0.12em] uppercase leading-tight">Ubicación</span>
+                        <span class="block text-[10px] text-almara-muted font-light leading-tight mt-0.5">Plaza Los Algarrobos, Cumbayá &bull; Martes a Sábado</span>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-almara-muted/60 group-hover:text-almara-sage transition-colors"></i>
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- Footer Tap Me -->
+    <footer class="mt-8 pb-2 text-center">
+        <a href="https://wa.me/593988725270" target="_blank" rel="noopener noreferrer" class="inline-flex flex-col items-center opacity-75 hover:opacity-100 transition-opacity">
+            <img src="logotapme.png" alt="Tap Me" class="w-28 h-auto" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="hidden text-[10px] tracking-[0.2em] uppercase text-almara-muted font-medium">Tap Me</span>
+        </a>
+    </footer>
+
+    <!-- Script para generar y descargar vCard (.vcf) -->
+    <script>
+        function descargarVCard() {
+            const vcard = [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                'N:Ecuador;Almara;;;',
+                'FN:Almara',
+                'ORG:Almara | Vestidos & Accesorios',
+                'TITLE:Boutique - Plaza Los Algarrobos, Cumbayá',
+                'TEL;TYPE=CELL,VOICE:+593992634710',
+                'URL;TYPE=Instagram:https://www.instagram.com/almara_ecu/',
+                'URL;TYPE=Facebook:https://www.facebook.com/people/Almara/61579724980607/',
+                'ADR;TYPE=WORK:;;Plaza Los Algarrobos;Cumbayá;Pichincha;;Ecuador',
+                'NOTE:Con alma y esencia. Desde España a Ecuador. Horario: Martes a Sábado. Ubicación: https://maps.app.goo.gl/EdbJAjEC99KcLjH99',
+                'END:VCARD'
+            ].join('\n');
+
+            const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Almara_Contacto.vcf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
