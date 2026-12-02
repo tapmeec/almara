@@ -8,12 +8,12 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Google Fonts: Cormorant Garamond (Editorial/Logo) & Montserrat (Limpia/Moderna) -->
+    <!-- Google Fonts: Cinzel (Logo ALMARA), Cormorant Garamond (Editorial) & Montserrat (Botones) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     
-    <!-- FontAwesome para iconos limpios -->
+    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
@@ -22,18 +22,18 @@
                 extend: {
                     colors: {
                         almara: {
-                            sage: '#5E6B61',      /* Verde salvia exacto del logo */
-                            sageDark: '#4D5850',  /* Hover del verde salvia */
-                            sageLight: '#738176', /* Acento suave */
-                            cream: '#F5F4F0',     /* Fondo principal crema suave */
-                            ivory: '#E6E4DD',     /* Color exacto de las letras ALMARA */
-                            sand: '#EAE8E1',      /* Fondo secundario para iconos */
-                            border: '#D7D5CC',    /* Bordes delicados */
-                            charcoal: '#2E3430',  /* Texto principal oscuro */
-                            muted: '#68706A'      /* Subtítulos */
+                            sage: '#5E6B61',
+                            sageDark: '#4D5850',
+                            cream: '#F5F4F0',
+                            ivory: '#E6E4DD',
+                            sand: '#EAE8E1',
+                            border: '#D7D5CC',
+                            charcoal: '#2E3430',
+                            muted: '#68706A'
                         }
                     },
                     fontFamily: {
+                        logo: ['"Cinzel"', 'serif'],
                         serif: ['"Cormorant Garamond"', 'serif'],
                         sans: ['"Montserrat"', 'sans-serif'],
                     }
@@ -64,23 +64,16 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-between py-8 px-5 font-sans">
+<body class="min-h-screen flex flex-col items-center justify-center py-6 px-5 font-sans">
 
-    <!-- Contenedor Principal más estilizado -->
-    <main class="w-full max-w-sm mx-auto flex flex-col items-center text-center my-auto">
+    <main class="w-full max-w-sm mx-auto flex flex-col items-center text-center">
         
-        <!-- Contenedor Circular del Logo ampliado sin bordes blancos -->
+        <!-- Contenedor Circular ampliado en conjunto con el logo ALMARA -->
         <div class="relative mb-4">
-            <div class="w-32 h-32 rounded-full bg-almara-sage shadow-md border-2 border-almara-sage overflow-hidden flex items-center justify-center">
-                <img src="logoalmara.jpg" 
-                     alt="Almara Ecuador" 
-                     class="w-full h-full object-cover scale-110"
-                     onerror="this.style.display='none'; document.getElementById('fallback-logo').style.display='flex';">
-                
-                <!-- Respaldo tipográfico exacto al logo si no carga el archivo -->
-                <div id="fallback-logo" class="hidden w-full h-full bg-almara-sage items-center justify-center">
-                    <span class="font-serif text-almara-ivory text-lg tracking-[0.22em] font-normal">ALMARA</span>
-                </div>
+            <div class="w-40 h-40 rounded-full bg-almara-sage shadow-md border-2 border-almara-sage flex items-center justify-center px-3">
+                <span class="font-logo text-almara-ivory text-[22px] tracking-[0.22em] font-normal select-none">
+                    ALMARA
+                </span>
             </div>
         </div>
 
@@ -180,15 +173,15 @@
 
         </div>
 
-    </main>
+        <!-- Logo Tap Me pegado al botón de Ubicación -->
+        <footer class="mt-3 text-center">
+            <a href="https://wa.me/593988725270" target="_blank" rel="noopener noreferrer" class="inline-flex flex-col items-center opacity-80 hover:opacity-100 transition-opacity">
+                <img src="logotapme.png" alt="Tap Me" class="w-28 h-auto" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="hidden text-[10px] tracking-[0.2em] uppercase text-almara-muted font-medium">Tap Me</span>
+            </a>
+        </footer>
 
-    <!-- Footer Tap Me -->
-    <footer class="mt-8 pb-2 text-center">
-        <a href="https://wa.me/593988725270" target="_blank" rel="noopener noreferrer" class="inline-flex flex-col items-center opacity-75 hover:opacity-100 transition-opacity">
-            <img src="logotapme.png" alt="Tap Me" class="w-28 h-auto" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <span class="hidden text-[10px] tracking-[0.2em] uppercase text-almara-muted font-medium">Tap Me</span>
-        </a>
-    </footer>
+    </main>
 
     <!-- Script para generar y descargar vCard (.vcf) -->
     <script>
