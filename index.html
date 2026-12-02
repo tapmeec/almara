@@ -62,6 +62,26 @@
         .btn-editorial:active {
             transform: translateY(0);
         }
+
+        .logo-svg-wrap {
+            width: 118px;
+            height: 30px;
+        }
+
+        .logo-svg-text {
+            font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
+            font-size: 86px;
+            font-weight: 400;
+            letter-spacing: 0.22em;
+            fill: #E6E4DD;
+        }
+
+        .logo-swash-a {
+            fill: none;
+            stroke: #E6E4DD;
+            stroke-width: 3.4;
+            stroke-linecap: round;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col items-center justify-center py-6 px-5 font-sans">
@@ -71,9 +91,10 @@
         <!-- Contenedor Circular ampliado en conjunto con el logo ALMARA -->
         <div class="relative mb-4">
             <div class="w-40 h-40 rounded-full bg-almara-sage shadow-md border-2 border-almara-sage flex items-center justify-center px-3">
-                <span class="font-logo text-almara-ivory text-[22px] tracking-[0.22em] font-normal select-none">
-                    ALMARA
-                </span>
+                <svg viewBox="0 0 820 150" class="logo-svg-wrap select-none" aria-label="ALMARA">
+                    <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" class="logo-svg-text">ALMARA</text>
+                    <path d="M 88 86 Q 100 79, 112 85" class="logo-swash-a" />
+                </svg>
             </div>
         </div>
 
@@ -104,7 +125,7 @@
             </button>
 
             <!-- 2. Botón WhatsApp -->
-            <a href="https://wa.me/593992634710?text=Hola%20Almara%2C%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20prendas." 
+            <a href="https://wa.me/593988972298?text=Hola%20Almara%2C%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20prendas." 
                target="_blank" 
                rel="noopener noreferrer"
                class="btn-editorial w-full bg-white/95 hover:bg-white text-almara-charcoal rounded-xl py-2.5 px-4 flex items-center justify-between border border-almara-border group">
@@ -174,7 +195,7 @@
         </div>
 
         <!-- Logo Tap Me pegado al botón de Ubicación -->
-        <footer class="mt-3 text-center">
+        <footer class="mt-2 text-center">
             <a href="https://wa.me/593988725270" target="_blank" rel="noopener noreferrer" class="inline-flex flex-col items-center opacity-80 hover:opacity-100 transition-opacity">
                 <img src="logotapme.png" alt="Tap Me" class="w-28 h-auto" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                 <span class="hidden text-[10px] tracking-[0.2em] uppercase text-almara-muted font-medium">Tap Me</span>
@@ -193,7 +214,7 @@
                 'FN:Almara',
                 'ORG:Almara | Vestidos & Accesorios',
                 'TITLE:Boutique - Plaza Los Algarrobos, Cumbayá',
-                'TEL;TYPE=CELL,VOICE:+593992634710',
+                'TEL;TYPE=CELL,VOICE:+593988972298',
                 'URL;TYPE=Instagram:https://www.instagram.com/almara_ecu/',
                 'URL;TYPE=Facebook:https://www.facebook.com/people/Almara/61579724980607/',
                 'ADR;TYPE=WORK:;;Plaza Los Algarrobos;Cumbayá;Pichincha;;Ecuador',
