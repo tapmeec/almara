@@ -173,17 +173,19 @@
 
         </div>
 
-        <!-- Logo Tap Me pegado al botón de Ubicación -->
+        <!-- Logo Tap Me pegado al botón de Ubicación con descarga vCard Tap Me -->
         <footer class="mt-2 text-center">
-            <a href="https://wa.me/593988725270" target="_blank" rel="noopener noreferrer" class="inline-flex flex-col items-center opacity-80 hover:opacity-100 transition-opacity">
+            <button type="button"
+                    onclick="descargarVCardTapMe()"
+                    class="inline-flex flex-col items-center opacity-80 hover:opacity-100 transition-opacity cursor-pointer">
                 <img src="logotapme.png" alt="Tap Me" class="w-28 h-auto" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                 <span class="hidden text-[10px] tracking-[0.2em] uppercase text-almara-muted font-medium">Tap Me</span>
-            </a>
+            </button>
         </footer>
 
     </main>
 
-    <!-- Script para generar y descargar vCard (.vcf) -->
+    <!-- Scripts para generar y descargar vCards (.vcf) -->
     <script>
         function descargarVCard() {
             const vcard = [
@@ -209,6 +211,31 @@
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function descargarVCardTapMe() {
+            const vcardData = [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                'N:Barreiro;Juliana;;;',
+                'FN:Juliana Barreiro',
+                'ORG:TAPME tarjetas nfc',
+                'TITLE:TAPME tarjetas digitales NFC',
+                'TEL;TYPE=CELL,VOICE:+593988725270',
+                'URL;TYPE=Instagram:https://www.instagram.com/tapme.ec/',
+                'NOTE:Tarjeta digital NFC: acerca tu celular y guarda tu contacto y enlaces en un toque, sin descargar nada.',
+                'END:VCARD'
+            ].join('\n');
+
+            const blob = new Blob([vcardData], { type: 'text/vcard;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'Juliana_Barreiro_TAPME.vcf');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
             URL.revokeObjectURL(url);
         }
     </script>
